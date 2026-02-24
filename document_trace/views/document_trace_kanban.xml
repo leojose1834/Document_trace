@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <!-- Kanban con color por estado -->
+    <record id="view_document_trace_kanban" model="ir.ui.view">
+      <field name="name">document.trace.kanban</field>
+      <field name="model">document.trace</field>
+      <field name="arch" type="xml">
+        <kanban>
+          <field name="name"/>
+          <field name="state"/>
+          <templates>
+            <t t-name="kanban-box">
+              <div class="oe_kanban_card"
+                   t-att-style="'border-left: 4px solid ' + (record.state.value == 'draft' ? '#888' : record.state.value == 'in_progress' ? '#3498db' : record.state.value == 'done' ? '#2ecc71' : record.state.value == 'cancelled' ? '#e74c3c' : '#ccc')">
+                <div class="oe_kanban_details">
+                  <strong><field name="name"/></strong>
+                  <div><field name="state"/></div>
+                </div>
+              </div>
+            </t>
+          </templates>
+        </kanban>
+      </field>
+    </record>
+
+  </data>
+</odoo>

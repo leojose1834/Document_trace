@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_trace_stage_history_user,access.trace.stage.history.user,model_trace_stage_history,base.group_user,1,1,1,0
+access_trace_stage_history_admin,access.trace.stage.history.admin,model_trace_stage_history,base.group_system,1,1,1,1
+access_trace_stage_user,access.trace.stage.user,model_trace_stage,base.group_user,1,0,0,0
+access_trace_stage_admin,access.trace.stage.admin,model_trace_stage,base.group_system,1,1,1,1
+access_document_trace_user,access.document.trace.user,model_document_trace,base.group_user,1,1,1,1
+access_document_trace_confirm_wizard_user,access.document.trace.confirm.wizard,model_document_trace_confirm_wizard,base.group_user,1,1,1,0

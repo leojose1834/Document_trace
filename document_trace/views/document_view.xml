@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+
+    <!-- Vista Lista -->
+    <record id="view_document_list" model="ir.ui.view">
+      <field name="name">document.trace.list</field>
+      <field name="model">document.trace</field>
+      <field name="priority" eval="20"/>
+      <field name="arch" type="xml">
+      <list string="Documentos" delete="false" duplicate="false">
+          <field name="name"/>
+          <field name="document_type"/>
+          <field name="date"/>
+          <field name="responsible"/>
+          <!--<field name="stage_id"/>-->
+          <field name="current_stage_id"/>
+          <field name="state"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- Vista Kanban con colores por estado -->
+    <record id="view_document_trace_kanban" model="ir.ui.view">
+      <field name="name">document.trace.kanban</field>
+      <field name="model">document.trace</field>
+      <field name="arch" type="xml">
+        <kanban>
+          <field name="name"/>
+          <field name="state"/>
+          <templates>
+            <t t-name="kanban-box">
+              <div class="oe_kanban_card"
+                   t-att-style="'border-left: 4px solid ' + (record.state.value == 'draft' ? '#888' : record.state.value == 'in_progress' ? '#3498db' : record.state.value == 'done' ? '#2ecc71' : record.state.value == 'cancelled' ? '#e74c3c' : '#ccc')">
+                <div class="oe_kanban_details">
+                  <strong><field name="name"/></strong>
+                  <div><field name="state"/></div>
+                </div>
+              </div>
+            </t>
+          </templates>
+        </kanban>
+      </field>
+    </record>
+
+    <!-- Acción de ventana -->
+    <record id="action_document_trace" model="ir.actions.act_window">
+      <field name="name">Documentos Comerciales</field>
+      <field name="res_model">document.trace</field>
+      <field name="view_mode">list,form,kanban</field>
+      <field name="help" type="html">
+        <p>Usa esta vista para administrar documentos comerciales como cotizaciones, pedidos y facturas.</p>
+      </field>
+    </record>
+
+    <!-- Vista del wizard de confirmación -->
+    <record id="view_document_trace_confirm_wizard" model="ir.ui.view">
+      <field name="name">document.trace.confirm.wizard.form</field>
+      <field name="model">document.trace.confirm.wizard</field>
+      <field name="arch" type="xml">
+        <form string="Confirmar avance de etapa">
+          <group>
+            <p>
+              ⚠️ Esta acción moverá el documento a la siguiente etapa. No podrás revertirla.
+              ¿Deseás continuar?
+            </p>
+          </group>
+          <footer>
+            <button string="Sí, avanzar" type="object" name="confirm_advance" class="btn-primary"/>
+            <button string="Cancelar" special="cancel" class="btn-secondary"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+
+    <!-- Menú -->
+    <menuitem id="document_trace_menu_root" name="Trazabilidad Documental"/>
+    <menuitem id="document_trace_menu" name="Documentos" parent="document_trace_menu_root" action="action_document_trace"/>
+
+  </data>
+</odoo>

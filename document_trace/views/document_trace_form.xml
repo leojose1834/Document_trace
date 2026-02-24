@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <record id="view_document_form" model="ir.ui.view">
+      <field name="name">document.trace.form</field>
+      <field name="model">document.trace</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button name="confirm_stage_advance"
+              type="object"
+              string="Finalizar Etapa"
+              class="btn-primary"
+              invisible="can_advance_stage == False"/>
+            
+          </header>
+          <sheet>
+            <group>
+              <field name="name" readonly="not can_edit_form"/>
+              <field name="document_type" readonly="not can_edit_form"/>
+              <field name="date" readonly="not can_edit_form"/>
+              <field name="responsible" readonly="not can_edit_form"/>
+              <field name="invoice_number" readonly="not can_edit_form"/>
+              <field name="commercial_document_pdf" filename="Documento Comercial.pdf" widget="binary"/>
+            </group>
+            <group>
+              <field name="current_stage_id" readonly="1"/>
+              <field name="state" readonly="not can_edit_form"/>
+            </group>
+            <notebook>
+              <page string="Historial de Etapas">
+                <field name="stage_history_ids"/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>
